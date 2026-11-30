@@ -19,7 +19,7 @@ faq:
   - question: "What is a cliff and what is vesting?"
     answer: "A cliff is the date before which nothing can be claimed. Vesting is how the locked tokens release after that, for example step by step over a number of days."
   - question: "How does Highbar's Dev Lock use Jupiter Lock?"
-    answer: "Highbar's docs say Dev Lock uses Jupiter Lock as an on-chain escrow. Locks are permanent: nobody, including the creator, can cancel a lock or change who receives the tokens. Unlock dates run from one minute to ten years, with optional linear vesting of up to 3650 days."
+    answer: "Dev Lock uses Jupiter Lock as an on-chain escrow. Locks are permanent: nobody, including the creator, can cancel a lock or change who receives the tokens. The lock API accepts an unlock between one minute and ten years from now, and a vesting length of 0 to 3650 days. The form on the token page asks for a whole number of days from 1 to 3650 and unlocks the tokens all at once."
   - question: "Does a dev lock make a token safe?"
     answer: "No. A lock only covers the tokens inside it. The creator may hold other tokens in other wallets, and a lock says nothing about price, demand or the rest of the supply."
 ---
@@ -78,20 +78,20 @@ Our checklist on [how to check a Solana token before buying](/articles/how-to-ch
 
 ## How Highbar's Dev Lock uses Jupiter Lock
 
-Highbar builds a simple flow on top of Jupiter Lock. Per the [Highbar docs](/docs):
+Highbar builds a simple flow on top of Jupiter Lock:
 
 - **Who can lock:** only the wallet that created the token sees the Dev Lock button on its token page.
-- **Settings:** an amount, an unlock date between one minute and ten years from now, and optional linear vesting after the unlock of up to 3650 days.
+- **Settings:** an amount and a duration. The form asks for a whole number of days from 1 to 3650 and sends no vesting, so the tokens unlock all at once. The lock API accepts an unlock between one minute and ten years from now, plus optional linear vesting of 0 to 3650 days.
 - **Permanent:** locks cannot be cancelled early, and nobody, including the creator, can change who receives the tokens. You confirm that you understand this before signing.
 - **Cost:** a small protocol tip in SOL is shown before you sign.
-- **Visibility:** locked tokens show a "Dev locked" badge on the token page, in token lists and on the leaderboard, with a live countdown to the unlock date. Each lock has a shareable public page.
-- **Claiming:** after the unlock date, the creator uses "Claim unlocked" on the token. With vesting, tokens release step by step and can be claimed as they vest.
+- **Visibility:** locked tokens show a "Dev locked" badge on the token page, in token lists and on the leaderboard, with a live countdown to the unlock date. Each lock has a shareable public page. The [docs](/docs) describe the same badge and public lock page.
+- **Claiming:** after the unlock date, the creator uses "Claim unlocked" on the token. Locks made from the form unlock all at once. If the API was called with vesting, tokens release in equal daily slices after the unlock time and can be claimed as they vest.
 
 Because the lock itself lives in Jupiter Lock, anyone can verify it on-chain without trusting Highbar's interface.
 
 ### A worked example
 
-Say a creator launches on Highbar with a 2 SOL dev buy and receives a slice of supply. They lock all of it with an unlock date 30 days out and 180 days of linear vesting after that. For the first 30 days, nothing moves. From day 31, roughly 1/180 of the locked amount releases each day, and the creator can claim it whenever they like. Traders can see the countdown and the schedule on the token page and confirm both on-chain.
+Say a creator launches on Highbar with a 2 SOL dev buy and receives a slice of supply. On the token page they lock all of it for 30 days. The form sends no vesting, so nothing can be claimed for 30 days, and then the full amount unlocks at once. Traders see the countdown on the token page and can confirm the escrow on-chain. Linear vesting is a different schedule: the lock API accepts 0 to 3650 vesting days and, when that is greater than zero, releases equal daily slices after the unlock time. The token-page form does not offer that option.
 
 ## Common misunderstandings
 

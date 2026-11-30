@@ -114,7 +114,23 @@ const THROUGH_1116 = [...THROUGH_1112, ...SCHEDULE_1116];
 const THROUGH_1117 = [...THROUGH_1116, ...SCHEDULE_1117];
 const THROUGH_1118 = [...THROUGH_1117, ...SCHEDULE_1118];
 const THROUGH_1119 = [...THROUGH_1118, ...SCHEDULE_1119];
-const ALL_SCHEDULED = [...THROUGH_1119, ...SCHEDULE_1123];
+const THROUGH_1123 = [...THROUGH_1119, ...SCHEDULE_1123];
+
+/** 2026-11-30 batch, in publish order. Times are WIB (+07:00). */
+const SCHEDULE_1130: [string, string][] = [
+  ["pump-fun-block0-fee-explained", "2026-11-30T08:29:00+07:00"],
+  ["solana-token-locker-compared", "2026-11-30T09:44:00+07:00"],
+  ["meteora-dbc-fee-scheduler-explained", "2026-11-30T11:06:00+07:00"],
+  ["bags-api-explained", "2026-11-30T12:17:00+07:00"],
+  ["pump-fun-callout-rewards-explained", "2026-11-30T13:34:00+07:00"],
+  ["fomo-app-fees-explained", "2026-11-30T14:57:00+07:00"],
+  ["telegram-trading-bot-vs-browser-extension", "2026-11-30T16:09:00+07:00"],
+  ["meteora-dbc-sdk-guide", "2026-11-30T17:33:00+07:00"],
+  ["token-2022-vs-spl-token-memecoin", "2026-11-30T18:46:00+07:00"],
+  ["memecoin-token-supply-explained", "2026-11-30T20:08:00+07:00"],
+];
+
+const ALL_SCHEDULED = [...THROUGH_1123, ...SCHEDULE_1130];
 
 test("the 2026-11-10 batch is hidden until each publish_at, then appears in order", () => {
   const all = loadAllArticles();
@@ -157,6 +173,10 @@ test("the 2026-11-10 batch is hidden until each publish_at, then appears in orde
   const beforeNov23 = Date.parse("2026-11-23T01:37:59.000Z"); // 08:37:59 WIB
   assert.deepEqual(listPublishedArticles(beforeNov23).map((a) => a.slug), THROUGH_1119.map(([slug]) => slug));
   const afterNov23 = Date.parse("2026-11-23T13:57:00.000Z"); // 20:57 WIB
-  assert.deepEqual(listPublishedArticles(afterNov23).map((a) => a.slug), ALL_SCHEDULED.map(([slug]) => slug));
-  assert.equal(ALL_SCHEDULED.length, 74);
+  assert.deepEqual(listPublishedArticles(afterNov23).map((a) => a.slug), THROUGH_1123.map(([slug]) => slug));
+  const beforeNov30 = Date.parse("2026-11-30T01:28:59.000Z"); // 08:28:59 WIB
+  assert.deepEqual(listPublishedArticles(beforeNov30).map((a) => a.slug), THROUGH_1123.map(([slug]) => slug));
+  const afterNov30 = Date.parse("2026-11-30T13:08:00.000Z"); // 20:08 WIB
+  assert.deepEqual(listPublishedArticles(afterNov30).map((a) => a.slug), ALL_SCHEDULED.map(([slug]) => slug));
+  assert.equal(ALL_SCHEDULED.length, 84);
 });
