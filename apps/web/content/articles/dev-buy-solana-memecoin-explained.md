@@ -77,7 +77,7 @@ A dev buy is real SOL at real risk. Treat it that way. A few practical points:
 
 - **Size it to what you can lose.** The tokens you buy may fall in value. There is no refund.
 - **Remember it is visible.** Anyone can see the first transaction on an explorer. A very large dev buy can put traders off, and a tiny one does not prove anything either.
-- **Consider a public lock.** Highbar's Dev Lock uses Jupiter Lock, an on-chain escrow. Per the docs, you set an amount and an unlock date between one minute and ten years away, with optional linear vesting after the unlock of up to 3,650 days. Locks are permanent: nobody, including the creator, can cancel one or change who receives the tokens. Locked tokens show a badge and a countdown. Our [Dev Lock explainer](/articles/dev-lock-token-lock-solana-explained) covers the details.
+- **Consider a public lock.** Highbar's Dev Lock uses Jupiter Lock, an on-chain escrow. The form on the token page asks for a whole number of days from 1 to 3650 and unlocks the tokens all at once. The lock API accepts an unlock between one minute and ten years from now, and optional linear vesting of 0 to 3650 days. Locks are permanent: nobody, including the creator, can cancel one or change who receives the tokens. Locked tokens show a badge and a countdown. Our [Dev Lock explainer](/articles/dev-lock-token-lock-solana-explained) covers the details.
 - **Say what you did.** If you bought at launch, say how much and why, and point to the lock if there is one.
 
 ## The dev buy and creator fees are separate
